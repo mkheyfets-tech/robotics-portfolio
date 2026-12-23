@@ -63,8 +63,9 @@ nav,.footer-links {gap:29px;font-size:15px}
 .grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:50px 38px;margin-top:34px}
 .card:first-child {grid-column:1/-1;display:grid;grid-template-columns:48% 1fr;align-items:center;gap:5%}
 #projects .card:first-child {padding-bottom:44px;border-bottom:1px solid var(--line)}
-.visual {width:100%;overflow:hidden;border-radius:3px;background:var(--image-bg);aspect-ratio:1.65}
-.visual img {width:100%;height:100%;object-fit:cover}
+.visual {width:100%;border-radius:3px;background:var(--image-bg);aspect-ratio:1006/910}
+#projects .card:first-child .visual {aspect-ratio:842/808}
+.visual img {width:100%;height:100%;object-fit:contain;border-radius:inherit}
 #projects .card:first-child img,.project-body figure>img[src$="assembly.png"] {object-fit:contain;background:#c4c9d2}
 .card-copy .category {margin:21px 0 8px;font-size:17px}
 .card:first-child .category {margin-top:0}
