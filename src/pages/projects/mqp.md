@@ -5,13 +5,13 @@ summary: "Our WPI team built a three-axis robot that lets an operator pivot and 
 discipline: "Robot control & teleoperation"
 context: "WPI · Major Qualifying Project (MQP) · 2026"
 order: -2
-image: /robotics-portfolio/manipulator.webp
-imageAlt: "Illustration of the two-stage linkage and instrument shaft"
+image: /robotics-portfolio/pitch-test.jpg
+imageAlt: "Optical tracking of the shaft during a pitch test"
 tech: ["Python", "C++", "CoppeliaSim", "DYNAMIXEL"]
 ---
 <figure>
-  <img src="/robotics-portfolio/manipulator.webp" alt="Two horizontal links guide the shaft while the paired cranks drive the linkage." />
-  <figcaption>Illustration of the remote center of motion (RCM) mechanism, based on our CAD geometry.</figcaption>
+  <video controls playsinline preload="none" poster="/robotics-portfolio/pitch-test.jpg" aria-label="Silent bench test showing the shaft moving through a pitch sweep" src="/robotics-portfolio/pitch-test.mp4"></video>
+  <figcaption>18 seconds from our ±30° pitch test. The green trace follows the tip marker as the shaft pivots. The red cross marks the reference point used in the tracking overlay.</figcaption>
 </figure>
 
 ## Guiding a shaft through a fixed point
@@ -19,6 +19,15 @@ tech: ["Python", "C++", "CoppeliaSim", "DYNAMIXEL"]
 Imagine moving the handle of an instrument while its shaft passes through a small opening. The shaft needs to tilt and slide without pushing sideways on the opening. Our mechanism places the pivot in free space, away from the motors.
 
 Two driven cranks move a 3D-printed linkage to control pitch and insertion. A rotating base adds yaw. We modeled the assembly in SOLIDWORKS and used CoppeliaSim to examine how the three motions interact.
+
+<figure>
+  <div class="viewer" role="group" aria-label="Interactive illustration of the RCM manipulator">
+    <img src="/robotics-portfolio/mqp-cad.jpg" alt="CoppeliaSim view of the paired cranks, linkage and shaft" />
+    <span class="drag">↔ Drag to rotate</span>
+    <button type="button" aria-label="Reset model view" title="Reset view">↺</button>
+  </div>
+  <figcaption>Explore the linkage geometry. The interactive view simplifies the CAD assembly and uses color to distinguish the links.</figcaption>
+</figure>
 
 ## From hand motion to motor commands
 

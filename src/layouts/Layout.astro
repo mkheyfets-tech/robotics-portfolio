@@ -1,5 +1,4 @@
 ---
-import { ClientRouter } from 'astro:transitions';
 import '@fontsource-variable/manrope/index.css';
 import '../styles/global.css';
 const { frontmatter, title } = Astro.props;
@@ -17,11 +16,10 @@ const description = frontmatter?.summary || 'Robotics engineering portfolio of M
     <meta name="theme-color" content="#f9fafc" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <title>{pageTitle}</title>
-    <ClientRouter />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(frontmatter?.image || `${base}/manipulator.webp`, Astro.site)} />
+    <meta property="og:image" content={new URL(frontmatter?.image || `${base}/mqp-cad.jpg`, Astro.site)} />
     <script is:inline>
       (() => {
         let theme = 'light';
@@ -60,8 +58,11 @@ const description = frontmatter?.summary || 'Robotics engineering portfolio of M
       <div class="footer-links"><a href="mailto:mkheyfets@wpi.edu">Email ↗</a><a href="https://github.com/mkheyfets-tech" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={`${base}/resume.pdf`} target="_blank" rel="noopener noreferrer">Résumé ↗</a></div>
     </footer>
     <script>
-      function storedTheme() {
-        try { return localStorage.getItem('theme') || 'light'; } catch { return 'light'; }
+      const view = document.querySelector('.viewer');
+      if (view && window.WebGL2RenderingContext) {
+        import('../components/manipulator.js').then(({ mount }) => mount(view)).catch(() => {
+          // Keep the original CoppeliaSim view if WebGL is unavailable.
+        });
       }
       function syncTheme() {
         const dark = document.documentElement.dataset.theme === 'dark';
@@ -69,11 +70,6 @@ const description = frontmatter?.summary || 'Robotics engineering portfolio of M
         button?.setAttribute('aria-pressed', String(dark));
         button?.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
       }
-      document.addEventListener('astro:after-swap', () => {
-        document.documentElement.dataset.theme = storedTheme();
-        syncTheme();
-      });
-      document.addEventListener('astro:page-load', () => {
         syncTheme();
         document.getElementById('theme-toggle')?.addEventListener('click', () => {
           const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -81,7 +77,6 @@ const description = frontmatter?.summary || 'Robotics engineering portfolio of M
           try { localStorage.setItem('theme', theme); } catch {}
           syncTheme();
         });
-      });
     </script>
   </body>
 </html>

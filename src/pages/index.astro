@@ -17,14 +17,11 @@ const latest = projects[0];
         <a class="button outline" href={`${base}/resume.pdf`} target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <figure class="demo">
-      <div class="viewer" role="group" aria-label="Interactive illustration of the RCM manipulator">
-        <img src={latest.frontmatter.image} alt={latest.frontmatter.imageAlt} fetchpriority="high" />
-        <span class="drag">↔ Drag to rotate</span>
-        <button type="button" aria-label="Reset model view" title="Reset view">↺</button>
-      </div>
-      <figcaption><a href={latest.url}><span>MQP</span> {latest.frontmatter.title} ↗</a></figcaption>
-    </figure>
+    <a class="featured" href={latest.url}>
+      <img src={`${base}/mqp-cad.jpg`} alt="CoppeliaSim view of our remote center of motion manipulator" fetchpriority="high" />
+      <span class="category">Featured · WPI MQP</span>
+      <strong>{latest.frontmatter.title} ↗</strong>
+    </a>
   </section>
   <section id="projects" class="shell section">
     <h2>Selected projects<span class="accent">.</span></h2>
@@ -57,15 +54,3 @@ const latest = projects[0];
     <a class="button" href="mailto:mkheyfets@wpi.edu">mkheyfets@wpi.edu ↗</a>
   </section>
 </MainLayout>
-<script>
-  document.addEventListener('astro:page-load',async ()=>{
-    const view=document.querySelector('.viewer');
-    if(!view || !window.WebGL2RenderingContext)return;
-    try {
-      const {mount}=await import('../components/manipulator.js');
-      if(view.isConnected) document.addEventListener('astro:before-swap',mount(view),{once:true});
-    } catch {
-      // The static render remains visible when WebGL is unavailable.
-    }
-  });
-</script>

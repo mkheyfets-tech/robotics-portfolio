@@ -58,7 +58,15 @@ nav,.footer-links {gap:32px;font-size:14px;font-weight:650}
 .button span {font-size:19px}
 .outline {background:var(--surface);border-color:var(--line);color:var(--text)}
 .button:hover,.btn-report:hover {background:#143cb2;color:white}
-.demo {position:relative;text-align:center}
+.featured {position:relative;display:block;margin-left:7%;border-radius:18px;overflow:hidden;background:#efefef}
+.featured img {width:100%;aspect-ratio:1.28;object-fit:contain}
+.featured .category {position:absolute;top:0;left:20px;color:#1748c1}
+.featured strong {display:block;padding:16px 22px;background:var(--tag);font-size:17px;letter-spacing:-.025em}
+.featured:hover strong {text-decoration:underline}
+.project-body video {display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#111}
+.viewer:not(.ready) img {object-fit:contain}
+.viewer.ready {background:var(--tag);border-radius:12px}
+.viewer {overflow:hidden}
 .viewer {position:relative;aspect-ratio:576/414}
 .viewer:before {content:"";position:absolute;inset:0 -4%;background:radial-gradient(var(--dot) 1px,transparent 1.25px) center/18px 18px;mask-image:radial-gradient(ellipse,#000 45%,transparent 75%)}
 .viewer img,.viewer canvas {position:absolute;width:100%;height:100%;inset:0;filter:drop-shadow(0 16px 13px #19356021)}
@@ -68,15 +76,12 @@ nav,.footer-links {gap:32px;font-size:14px;font-weight:650}
 .viewer span,.viewer button {position:absolute;bottom:3%;color:var(--muted)}
 .viewer span {right:9%;font-size:10px;bottom:5%;letter-spacing:.04em;pointer-events:none}
 .viewer button {right:1%;border:1px solid var(--line);background:var(--surface);border-radius:50%;width:36px;height:36px;font-size:21px}
-.demo figcaption {margin-top:14px;font-size:15px;font-weight:700}
-figcaption a span {border-right:1px solid var(--line);padding-right:11px;margin-right:8px}
 .section {border-top:1px solid var(--line);padding:49px 0 72px}
 .grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:50px 26px;margin-top:32px}
 .card {display:flex;flex-direction:column;align-items:start}
 .visual {width:100%;position:relative;overflow:hidden;border-radius:14px;background:var(--image-bg);aspect-ratio:1.62}
 .visual img {width:100%;height:100%;object-fit:cover;transition:transform .35s}
 .card:hover img {transform:scale(1.04)}
-.card:first-child img {object-fit:contain;background:radial-gradient(#fff,#d2dff1)}
 .visual span {position:absolute;top:14px;left:14px;padding:6px 9px;border-radius:5px;background:#1548c7;color:white;font-size:10px}
 .category {margin:21px 0 9px;font-size:11px}
 .card h3 {font-size:23px;margin-bottom:12px;letter-spacing:-.035em}
@@ -249,10 +254,11 @@ figcaption a span {border-right:1px solid var(--line);padding-right:11px;margin-
   .hero-intro {max-width:540px}
   .hero-actions {gap:10px;margin-top:22px;flex-wrap:wrap}
   .button {font-size:14px;padding-inline:13px;gap:8px}
-  .demo {width:min(100%,480px);margin:auto}
+  .featured {width:100%;margin:0}
+  .featured strong {font-size:15px;padding:14px}
+  .featured .category {font-size:9px;left:12px;margin-top:10px}
   .viewer span {bottom:6%;font-size:9px}
   .viewer button {bottom:1%}
-  .demo figcaption {font-size:13px}
   .about,.contact,.site-footer {flex-direction:column;align-items:start;gap:24px}
   .section {padding:38px 0}
   .about img {width:145px;height:145px}
