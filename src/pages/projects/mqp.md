@@ -5,13 +5,13 @@ summary: "Our WPI team built a three-axis robot that lets an operator pivot and 
 discipline: "Robot control & teleoperation"
 context: "WPI · Major Qualifying Project (MQP) · 2026"
 order: -2
-image: /robotics-portfolio/pitch-test.jpg
-imageAlt: "Optical tracking of the shaft during a pitch test"
+image: /robotics-portfolio/assembly.png
+imageAlt: "CAD assembly of the linkage, base, bevel gears and shaft"
 tech: ["Python", "C++", "CoppeliaSim", "DYNAMIXEL"]
 ---
 <figure>
-  <video controls playsinline preload="none" poster="/robotics-portfolio/pitch-test.jpg" aria-label="Silent bench test showing the shaft moving through a pitch sweep" src="/robotics-portfolio/pitch-test.mp4"></video>
-  <figcaption>18 seconds from our ±30° pitch test. The green trace follows the tip marker as the shaft pivots. The red cross marks the reference point used in the tracking overlay.</figcaption>
+  <video controls playsinline preload="none" poster="/robotics-portfolio/sigma-poster.jpg" aria-label="Operating the manipulator with the sigma.7 controller" src="/robotics-portfolio/Sigma.7.mp4"><track default kind="captions" src="/robotics-portfolio/sigma.vtt" srclang="en" label="English" /></video>
+  <figcaption>Moving the sigma.7 handle in the foreground changes the angle and position of the shaft on our prototype.</figcaption>
 </figure>
 
 ## Guiding a shaft through a fixed point
@@ -21,12 +21,19 @@ Imagine moving the handle of an instrument while its shaft passes through a smal
 Two driven cranks move a 3D-printed linkage to control pitch and insertion. A rotating base adds yaw. We modeled the assembly in SOLIDWORKS and used CoppeliaSim to examine how the three motions interact.
 
 <figure>
+  <img src="/robotics-portfolio/assembly.png" alt="CAD view of the complete manipulator showing the belt drive, bevel gears, paired linkage and shaft." />
+  <figcaption>Our CAD assembly. The bevel gears drive the cranks while the belt rotates the base.</figcaption>
+</figure>
+
+### Interactive linkage study
+
+<figure>
   <div class="viewer" role="group" aria-label="Interactive illustration of the RCM manipulator">
-    <img src="/robotics-portfolio/mqp-cad.jpg" alt="CoppeliaSim view of the paired cranks, linkage and shaft" />
+    <img src="/robotics-portfolio/assembly.png" alt="CAD view of the paired cranks, linkage and shaft" />
     <span class="drag">↔ Drag to rotate</span>
     <button type="button" aria-label="Reset model view" title="Reset view">↺</button>
   </div>
-  <figcaption>Explore the linkage geometry. The interactive view simplifies the CAD assembly and uses color to distinguish the links.</figcaption>
+  <figcaption>This simplified illustration isolates the linkage and omits the yaw base. Drag or use the arrow keys to rotate it.</figcaption>
 </figure>
 
 ## From hand motion to motor commands
@@ -41,6 +48,11 @@ In one **56-second** trial with the clutch engaged, we compared the commands wit
 </figure>
 
 ## Checking the motion on video
+
+<figure>
+  <video controls playsinline preload="none" poster="/robotics-portfolio/pitch-test.jpg" aria-label="Silent bench test showing the shaft moving through a pitch sweep" src="/robotics-portfolio/pitch-test.mp4"></video>
+  <figcaption>18 seconds from our ±30° pitch test. The green trace follows the tip marker as the shaft pivots. The red cross marks the reference point used in the tracking overlay.</figcaption>
+</figure>
 
 To observe the shaft directly, we tracked colored markers frame by frame during a separate ±30° pitch test. The video captured **10 complete cycles** across 2,145 samples. The measured angle ranged from −31.73° to +33.16°.
 
