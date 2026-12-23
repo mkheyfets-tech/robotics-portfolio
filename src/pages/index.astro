@@ -4,14 +4,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // @ts-ignore
 const projects = (Object.values(import.meta.glob('./projects/*.md', { eager: true })) as any[])
   .sort((a, b) => (a.frontmatter.order ?? 0) - (b.frontmatter.order ?? 0));
-const latest = projects[0];
+const robotics = projects.filter(p => p.frontmatter.category !== 'research');
+const research = projects.filter(p => p.frontmatter.category === 'research');
+const latest = robotics[0];
 ---
 <MainLayout>
   <section class="hero shell" aria-labelledby="intro-title">
     <div class="hero-copy">
-      <p class="eyebrow">Robotics Engineering · WPI</p>
-      <h1 id="intro-title">Mark<br/>Kheyfets<span class="accent">.</span></h1>
-      <p class="hero-intro">I design robot mechanisms and write control software in C++, Python, and MATLAB. My projects span teleoperation, computer vision, and motion planning.</p>
+      <p class="eyebrow">Robotics Engineering</p>
+      <h1 id="intro-title">Mark<br/>Kheyfets</h1>
+      <p class="hero-intro">I study robotics at Worcester Polytechnic Institute. I design mechanisms and write control software in C++, Python, and MATLAB. Most recently, my team built a robot that follows the motion of an operator’s hand.</p>
       <div class="hero-actions">
         <a class="button" href="#projects">View projects <span aria-hidden="true">↓</span></a>
         <a class="button outline" href={`${base}/resume.pdf`} target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span></a>
@@ -19,38 +21,42 @@ const latest = projects[0];
     </div>
     <a class="featured" href={latest.url}>
       <img src={`${base}/mark-mqp.jpg`} alt="Mark Kheyfets holding the completed WPI manipulator prototype" fetchpriority="high" />
-      <span class="category">Featured · WPI MQP</span>
+      <span class="category">Senior Engineering Capstone</span>
       <strong>{latest.frontmatter.title} ↗</strong>
     </a>
   </section>
-  <section id="projects" class="shell section">
-    <h2>Selected projects<span class="accent">.</span></h2>
-    <div class="grid">
-      {projects.map(({url,frontmatter:p},index) => (
-        <a class="card" href={url}>
-          <div class="visual">
-            <img src={p.image} alt={p.imageAlt || p.title} loading="lazy" />
-            {index===0 && <span>Latest · WPI MQP</span>}
-          </div>
-          <p class="category">{p.discipline}</p>
-          <h3>{p.title} <span aria-hidden="true">↗</span></h3>
-          <p>{p.summary}</p>
-          <div class="tags">{p.tech.map((tool:string)=><span>{tool}</span>)}</div>
-        </a>
-      ))}
-    </div>
-  </section>
+  {[
+    { id: 'projects', heading: 'Robotics Projects', entries: robotics },
+    { id: 'research', heading: 'Research', entries: research }
+  ].map(({id, heading, entries}) => (
+    <section id={id} class="shell section">
+      <h2>{heading}</h2>
+      <div class="grid">
+        {entries.map(({url,frontmatter:p}) => (
+          <a class="card" href={url}>
+            <div class="visual"><img src={p.image} alt={p.imageAlt || p.title} loading="lazy" /></div>
+            <div class="card-copy">
+              <p class="category">{p.paper ? 'Senior Engineering Capstone' : p.discipline}</p>
+              <h3>{p.title} <span aria-hidden="true">↗</span></h3>
+              <p>{p.summary}</p>
+              <div class="tags">{p.tech.map((tool:string)=><span>{tool}</span>)}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
   <section id="about" class="section shell about">
     <img src={`${base}/headshot.jpg`} width="240" height="240" alt="Mark Kheyfets" loading="lazy" />
     <div>
-      <h2>About me<span class="accent">.</span></h2>
+      <h2>About me</h2>
       <p>I'm studying Robotics Engineering at Worcester Polytechnic Institute, where I’m also pursuing my MS with an expected graduation in 2028.</p>
       <p>I like following a robot’s motion from the first CAD sketch to the test bench. In my WPI capstone, that meant comparing what the controller commanded with what a camera saw the shaft do.</p>
       <p>My research with OpenStar Technologies took me to New Zealand to study how people understand fusion energy.</p>
     </div>
   </section>
   <section id="contact" class="section shell contact">
-    <h2>Get in touch<span class="accent">.</span></h2>
+    <h2>Get in touch</h2>
     <a class="button" href="mailto:mkheyfets@wpi.edu">mkheyfets@wpi.edu ↗</a>
   </section>
 </MainLayout>

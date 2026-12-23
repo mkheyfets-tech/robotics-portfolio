@@ -1,5 +1,4 @@
 ---
-import '@fontsource-variable/manrope/index.css';
 import '../styles/global.css';
 const { frontmatter, title } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -13,7 +12,7 @@ const description = frontmatter?.summary || 'Robotics engineering portfolio of M
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f9fafc" />
+    <meta name="theme-color" content="#faf9f5" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <title>{pageTitle}</title>
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
@@ -34,6 +33,7 @@ const description = frontmatter?.summary || 'Robotics engineering portfolio of M
       <a class="brand" href={home} aria-label="Mark Kheyfets, home"><img src={`${base}/favicon.svg`} alt="" width="42" height="42" />Mark Kheyfets</a>
       <nav aria-label="Main navigation">
         <a href={`${home}#projects`}>Projects</a>
+        <a href={`${home}#research`}>Research</a>
         <a href={`${home}#about`}>About</a>
         <a href={`${home}#contact`}>Contact</a>
         <a class="resume" href={`${base}/resume.pdf`} target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden="true">↗</span></a>
@@ -42,11 +42,12 @@ const description = frontmatter?.summary || 'Robotics engineering portfolio of M
     </header>
     {frontmatter ? (
       <main id="main" class="project-main shell">
-        <a href={`${home}#projects`} class="back-link">← All projects</a>
+        <a href={`${home}#${frontmatter.category === "research" ? "research" : "projects"}`} class="back-link">← {frontmatter.category === "research" ? "Research" : "Robotics Projects"}</a>
         <header class="project-heading">
           <p class="eyebrow">{frontmatter.discipline || 'Engineering project'}</p>
           <h1>{frontmatter.title}</h1>
           <p class="project-deck">{frontmatter.summary}</p>
+          {frontmatter.paper && <p class="publication">I co-authored <a href={frontmatter.paper}>AROB 2027 paper GS48‑7</a> on the design and testing of this robot with Miriam Freedman, Isabelle Wilson, and Karen Pan.</p>}
           <div class="project-meta"><span>{frontmatter.context}</span><div class="tags">{frontmatter.tech.map((tool: string) => <span>{tool}</span>)}</div></div>
         </header>
         <article class="project-body"><slot /></article>
@@ -54,16 +55,10 @@ const description = frontmatter?.summary || 'Robotics engineering portfolio of M
       </main>
     ) : <main id="main"><slot /></main>}
     <footer class="site-footer shell">
-      <div><a class="footer-name" href={home}>Mark Kheyfets<span>.</span></a><p>Robotics Engineering · Worcester, MA</p></div>
+      <div><a class="footer-name" href={home}>Mark Kheyfets</a><p>Robotics Engineering · Worcester, MA</p></div>
       <div class="footer-links"><a href="mailto:mkheyfets@wpi.edu">Email ↗</a><a href="https://github.com/mkheyfets-tech" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={`${base}/resume.pdf`} target="_blank" rel="noopener noreferrer">Résumé ↗</a></div>
     </footer>
     <script>
-      const view = document.querySelector('.viewer');
-      if (view && window.WebGL2RenderingContext) {
-        import('../components/manipulator.js').then(({ mount }) => mount(view)).catch(() => {
-          // Keep the original CoppeliaSim view if WebGL is unavailable.
-        });
-      }
       function syncTheme() {
         const dark = document.documentElement.dataset.theme === 'dark';
         const button = document.getElementById('theme-toggle');

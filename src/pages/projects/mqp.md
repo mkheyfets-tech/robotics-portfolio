@@ -1,9 +1,10 @@
 ---
 layout: ../../layouts/Layout.astro
 title: "Teleoperated RCM Manipulator"
-summary: "Our WPI team built a three-axis robot that lets an operator pivot and slide a shaft through a fixed point. We tested its motion with motor encoders and video tracking."
+summary: "Our team built a three-axis robot for minimally invasive surgery research. Using a handheld controller, an operator can tilt and advance an instrument through a small opening."
 discipline: "Robot control & teleoperation"
-context: "WPI · Major Qualifying Project (MQP) · 2026"
+context: "Senior Engineering Capstone · WPI · 2026"
+paper: https://isarob.org/symposium/conference_program#:~:text=GS48-7
 order: -2
 image: /robotics-portfolio/assembly.png
 imageAlt: "CAD assembly of the linkage, base, bevel gears and shaft"
@@ -16,24 +17,13 @@ tech: ["Python", "C++", "CoppeliaSim", "DYNAMIXEL"]
 
 ## Guiding a shaft through a fixed point
 
-Imagine moving the handle of an instrument while its shaft passes through a small opening. The shaft needs to tilt and slide without pushing sideways on the opening. Our mechanism places the pivot in free space, away from the motors.
+The challenge was to let the instrument tilt without pushing sideways on the opening. Our linkage creates a pivot in free space, called a remote center of motion (RCM). We used video tracking to check how closely the physical prototype followed that geometry.
 
 Two driven cranks move a 3D-printed linkage to control pitch and insertion. A rotating base adds yaw. We modeled the assembly in SOLIDWORKS and used CoppeliaSim to examine how the three motions interact.
 
 <figure>
   <img src="/robotics-portfolio/assembly.png" alt="CAD view of the complete manipulator showing the belt drive, bevel gears, paired linkage and shaft." />
   <figcaption>Our CAD assembly. The bevel gears drive the cranks while the belt rotates the base.</figcaption>
-</figure>
-
-### Interactive linkage study
-
-<figure>
-  <div class="viewer" role="group" aria-label="Interactive illustration of the RCM manipulator">
-    <img src="/robotics-portfolio/assembly.png" alt="CAD view of the paired cranks, linkage and shaft" />
-    <span class="drag">↔ Drag to rotate</span>
-    <button type="button" aria-label="Reset model view" title="Reset view">↺</button>
-  </div>
-  <figcaption>This simplified illustration isolates the linkage and omits the yaw base. Drag or use the arrow keys to rotate it.</figcaption>
 </figure>
 
 ## From hand motion to motor commands
@@ -60,3 +50,9 @@ To observe the shaft directly, we tracked colored markers frame by frame during 
   <img loading="lazy" src="/robotics-portfolio/R3_optical_pitch_sweep.png" alt="Ten pitch sweeps and the curved trajectory of the distal shaft marker." />
   <figcaption>The arc shows marker motion relative to a pivot fitted to this recording. An independent reference would be needed to measure absolute pivot error.</figcaption>
 </figure>
+
+## Full project report
+
+Our 72-page report covers the mechanism design, fabrication, control software, and experimental results.
+
+<a href="/robotics-portfolio/manipulator-report.pdf" target="_blank" rel="noopener noreferrer" class="btn-report">Read the full report (PDF) <span aria-hidden="true">↗</span></a>
