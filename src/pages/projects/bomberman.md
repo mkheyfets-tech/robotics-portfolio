@@ -4,7 +4,7 @@ title: "Bomberman Escape AI"
 summary: "Python agents that find a way out of Bomberman using path planning, adversarial search, and reinforcement learning."
 discipline: "Autonomous planning & AI"
 context: "Personal project · Python simulation"
-order: -1
+order: 2.5
 imageClass: "game"
 image: /robotics-portfolio/bomberman.svg
 tech: ["Python", "A* Search", "Minimax", "Reinforcement Learning"]

@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import '@fontsource-variable/manrope/index.css';
 import '../styles/global.css';
 const { frontmatter, title } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -13,13 +14,14 @@ const description = frontmatter?.summary || 'Robotics engineering portfolio of M
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f5f4f0" />
+    <meta name="theme-color" content="#f9fafc" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <title>{pageTitle}</title>
     <ClientRouter />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(frontmatter?.image || `${base}/manipulator.webp`, Astro.site)} />
     <script is:inline>
       (() => {
         let theme = 'light';
@@ -31,11 +33,12 @@ const description = frontmatter?.summary || 'Robotics engineering portfolio of M
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header shell">
-      <a class="brand" href={home} aria-label="Mark Kheyfets, home"><span class="monogram">MK<span>.</span></span><span class="brand-name">Mark Kheyfets<span>Robotics Engineering</span></span></a>
+      <a class="brand" href={home} aria-label="Mark Kheyfets, home"><img src={`${base}/favicon.svg`} alt="" width="42" height="42" />Mark Kheyfets</a>
       <nav aria-label="Main navigation">
         <a href={`${home}#projects`}>Projects</a>
         <a href={`${home}#about`}>About</a>
-        <a href={`${base}/resume.pdf`} target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>
+        <a href={`${home}#contact`}>Contact</a>
+        <a class="resume" href={`${base}/resume.pdf`} target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden="true">↗</span></a>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="theme-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg></button>
       </nav>
     </header>
@@ -53,8 +56,8 @@ const description = frontmatter?.summary || 'Robotics engineering portfolio of M
       </main>
     ) : <main id="main"><slot /></main>}
     <footer class="site-footer shell">
-      <div><a class="footer-name" href={home}>Mark Kheyfets<span>.</span></a><p>Robotics, software, and the space between.</p></div>
-      <div class="footer-links"><a href="mailto:mkheyfets@wpi.edu">Email ↗</a><a href="https://github.com/mkheyfets-tech" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={`${base}/resume.pdf`} target="_blank" rel="noopener noreferrer">Resume ↗</a></div>
+      <div><a class="footer-name" href={home}>Mark Kheyfets<span>.</span></a><p>Robotics Engineering · Worcester, MA</p></div>
+      <div class="footer-links"><a href="mailto:mkheyfets@wpi.edu">Email ↗</a><a href="https://github.com/mkheyfets-tech" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={`${base}/resume.pdf`} target="_blank" rel="noopener noreferrer">Résumé ↗</a></div>
     </footer>
     <script>
       function storedTheme() {
