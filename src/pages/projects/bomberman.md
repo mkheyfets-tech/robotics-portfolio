@@ -3,7 +3,7 @@ layout: ../../layouts/Layout.astro
 title: "Bomberman Escape AI"
 summary: "Python agents that find a way out of Bomberman using path planning, adversarial search, and reinforcement learning."
 discipline: "Autonomous planning & AI"
-context: "Personal project · Python simulation"
+context: "Personal project, Python simulation"
 order: 2.5
 imageClass: "game"
 image: /robotics-portfolio/bomberman.svg
@@ -39,4 +39,4 @@ Both approaches run in five environments: no monsters, a random monster, a self-
 
 The repository includes the agents, scenario scripts, maps, and setup instructions.
 
-<a href="https://github.com/mkheyfets-tech/Bomberman_Escape_AI.git" target="_blank" rel="noopener noreferrer" class="btn-report">View source on GitHub <span aria-hidden="true">↗</span></a>
+<a href="https://github.com/mkheyfets-tech/Bomberman_Escape_AI.git" target="_blank" rel="noopener noreferrer" class="btn-report">View source on GitHub</a>

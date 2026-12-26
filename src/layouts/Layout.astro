@@ -12,7 +12,7 @@ const description = frontmatter?.summary || 'Robotics engineering portfolio of M
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#faf9f5" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <title>{pageTitle}</title>
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
@@ -36,27 +36,26 @@ const description = frontmatter?.summary || 'Robotics engineering portfolio of M
         <a href={`${home}#research`}>Research</a>
         <a href={`${home}#about`}>About</a>
         <a href={`${home}#contact`}>Contact</a>
-        <a class="resume" href={`${base}/resume.pdf`} target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden="true">↗</span></a>
+        <a class="resume" href={`${base}/resume.pdf`} target="_blank" rel="noopener noreferrer">Résumé</a>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="theme-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg></button>
       </nav>
     </header>
     {frontmatter ? (
       <main id="main" class="project-main shell">
-        <a href={`${home}#${frontmatter.category === "research" ? "research" : "projects"}`} class="back-link">← {frontmatter.category === "research" ? "Research" : "Robotics Projects"}</a>
+        <a href={`${home}#${frontmatter.category === "research" ? "research" : "projects"}`} class="back-link">Back to {frontmatter.category === "research" ? "Research" : "Robotics Projects"}</a>
         <header class="project-heading">
-          <p class="eyebrow">{frontmatter.discipline || 'Engineering project'}</p>
           <h1>{frontmatter.title}</h1>
           <p class="project-deck">{frontmatter.summary}</p>
-          {frontmatter.paper && <p class="publication">I co-authored <a href={frontmatter.paper}>AROB 2027 paper GS48‑7</a> on the design and testing of this robot with Miriam Freedman, Isabelle Wilson, and Karen Pan.</p>}
-          <div class="project-meta"><span>{frontmatter.context}</span><div class="tags">{frontmatter.tech.map((tool: string) => <span>{tool}</span>)}</div></div>
+          {frontmatter.paper && <p class="publication">I co-authored <a href={frontmatter.paper}>AROB 2027 paper GS48‑7</a> on this project.</p>}
+          <div class="project-meta"><span>{frontmatter.context}</span><div class="tags">{frontmatter.tech.join(', ')}</div></div>
         </header>
         <article class="project-body"><slot /></article>
-        <a class="back-link project-end" href={`${home}#projects`}>← Explore the other projects</a>
+        <a class="back-link project-end" href={`${home}#projects`}>Browse all projects</a>
       </main>
     ) : <main id="main"><slot /></main>}
     <footer class="site-footer shell">
-      <div><a class="footer-name" href={home}>Mark Kheyfets</a><p>Robotics Engineering · Worcester, MA</p></div>
-      <div class="footer-links"><a href="mailto:mkheyfets@wpi.edu">Email ↗</a><a href="https://github.com/mkheyfets-tech" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={`${base}/resume.pdf`} target="_blank" rel="noopener noreferrer">Résumé ↗</a></div>
+      <div><a class="footer-name" href={home}>Mark Kheyfets</a><p>Robotics Engineering in Worcester, MA</p></div>
+      <div class="footer-links"><a href="mailto:mkheyfets@wpi.edu">Email</a><a href="https://github.com/mkheyfets-tech" target="_blank" rel="noopener noreferrer">GitHub</a><a href={`${base}/resume.pdf`} target="_blank" rel="noopener noreferrer">Résumé</a></div>
     </footer>
     <script>
       function syncTheme() {

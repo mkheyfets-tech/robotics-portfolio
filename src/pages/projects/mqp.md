@@ -3,7 +3,7 @@ layout: ../../layouts/Layout.astro
 title: "Teleoperated RCM Manipulator"
 summary: "Our team built a three-axis robot for minimally invasive surgery research. Using a handheld controller, an operator can tilt and advance an instrument through a small opening."
 discipline: "Robot control & teleoperation"
-context: "Senior Engineering Capstone · WPI · 2026"
+context: "Senior Engineering Capstone, WPI, 2026"
 paper: https://isarob.org/symposium/conference_program#:~:text=GS48-7
 order: -2
 image: /robotics-portfolio/assembly.png
@@ -55,4 +55,4 @@ To observe the shaft directly, we tracked colored markers frame by frame during 
 
 Our 72-page report covers the mechanism design, fabrication, control software, and experimental results.
 
-<a href="/robotics-portfolio/manipulator-report.pdf" target="_blank" rel="noopener noreferrer" class="btn-report">Read the full report (PDF) <span aria-hidden="true">↗</span></a>
+<a href="/robotics-portfolio/manipulator-report.pdf" target="_blank" rel="noopener noreferrer" class="btn-report">Read the full report (PDF)</a>

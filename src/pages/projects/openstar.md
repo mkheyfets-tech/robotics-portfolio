@@ -3,7 +3,7 @@ layout: ../../layouts/Layout.astro
 title: "Nuclear Fusion Sentiment Analysis"
 summary: "Research with OpenStar Technologies on how people in New Zealand view fusion energy—and what clearer public communication could look like."
 discipline: "Research & science communication"
-context: "WPI IQP · OpenStar Technologies · New Zealand"
+context: "WPI IQP, OpenStar Technologies, New Zealand"
 category: "research"
 order: 3
 image: /robotics-portfolio/openstar.png
@@ -39,4 +39,4 @@ The team developed an evidence-based communications policy for OpenStar. Recomme
 
 The work broadened my view of engineering: introducing a technology also means understanding the people who may use it, live alongside it, or help decide its future.
 
-<a href="/robotics-portfolio/openstar.pdf?v=2" target="_blank" rel="noopener noreferrer" class="btn-report">Read the research report <span aria-hidden="true">↗</span></a>
+<a href="/robotics-portfolio/openstar.pdf?v=2" target="_blank" rel="noopener noreferrer" class="btn-report">Read the research report</a>

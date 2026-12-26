@@ -3,7 +3,7 @@ layout: ../../layouts/Layout.astro
 title: "Romi"
 summary: "A mobile pick-and-place robot with a custom five-bar arm designed to move small boxes between shelf levels."
 discipline: "Mechanisms & embedded control"
-context: "WPI · Unified Robotics I"
+context: "WPI, Unified Robotics I"
 order: 2
 image: /robotics-portfolio/rbe2001.png
 tech: ["C++", "Mechanical Design", "Inverse Kinematics", "FEA"]
@@ -32,4 +32,4 @@ The C++ controller uses **inverse kinematics** to calculate the actuator positio
 
 This made the mechanical design and control software closely linked: the geometry determined which positions were reachable, while the controller translated those positions into motor commands.
 
-<a href="/robotics-portfolio/rbe2001-report.pdf?v=2" target="_blank" rel="noopener noreferrer" class="btn-report">Read the project report <span aria-hidden="true">↗</span></a>
+<a href="/robotics-portfolio/rbe2001-report.pdf?v=2" target="_blank" rel="noopener noreferrer" class="btn-report">Read the project report</a>

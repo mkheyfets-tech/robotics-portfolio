@@ -11,19 +11,18 @@ const latest = robotics[0];
 <MainLayout>
   <section class="hero shell" aria-labelledby="intro-title">
     <div class="hero-copy">
-      <p class="eyebrow">Robotics Engineering</p>
       <h1 id="intro-title">Hi, I’m Mark.</h1>
       <p class="hero-intro">I build robots and sometimes even the software that makes them move.</p>
       <p class="hero-intro">I’m studying Robotics Engineering at Worcester Polytechnic Institute.</p>
       <div class="hero-actions">
-        <a class="button" href="#projects">View projects <span aria-hidden="true">↓</span></a>
-        <a class="button outline" href={`${base}/resume.pdf`} target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span></a>
+        <a class="button" href="#projects">View projects</a>
+        <a class="button outline" href={`${base}/resume.pdf`} target="_blank" rel="noopener">View résumé</a>
       </div>
     </div>
     <a class="featured" href={latest.url}>
       <img src={`${base}/mark-mqp.jpg`} alt="Mark Kheyfets holding the completed WPI manipulator prototype" fetchpriority="high" />
-      <span class="category">Senior Engineering Capstone</span>
-      <strong>{latest.frontmatter.title} ↗</strong>
+      <span class="caption">Senior Engineering Capstone</span>
+      <strong>{latest.frontmatter.title}</strong>
     </a>
   </section>
   {[
@@ -37,10 +36,9 @@ const latest = robotics[0];
           <a class="card" href={url}>
             <div class="visual"><img src={p.image} alt={p.imageAlt || p.title} loading="lazy" /></div>
             <div class="card-copy">
-              <p class="category">{p.paper ? 'Senior Engineering Capstone' : p.discipline}</p>
-              <h3>{p.title} <span aria-hidden="true">↗</span></h3>
+              <h3>{p.title}</h3>
               <p>{p.summary}</p>
-              <div class="tags">{p.tech.map((tool:string)=><span>{tool}</span>)}</div>
+              <div class="tags">{p.tech.join(', ')}</div>
             </div>
           </a>
         ))}
@@ -59,6 +57,6 @@ const latest = robotics[0];
   </section>
   <section id="contact" class="section shell contact">
     <h2>Get in touch</h2>
-    <a class="button" href="mailto:mkheyfets@wpi.edu">mkheyfets@wpi.edu ↗</a>
+    <a class="button" href="mailto:mkheyfets@wpi.edu">mkheyfets@wpi.edu</a>
   </section>
 </MainLayout>

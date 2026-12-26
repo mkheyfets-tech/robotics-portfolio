@@ -3,7 +3,7 @@ layout: ../../layouts/Layout.astro
 title: "Anakin"
 summary: "A vision-guided robot arm that locates colored objects and plans smooth pick-and-place movements."
 discipline: "Robot manipulation & vision"
-context: "WPI · Unified Robotics III"
+context: "WPI, Unified Robotics III"
 order: 0
 image: /robotics-portfolio/anakin.png
 tech: ["MATLAB", "Computer Vision", "Inverse Kinematics", "Trajectory Planning"]
@@ -33,4 +33,4 @@ Forward and inverse kinematics translate between joint angles and end-effector p
 
 The central challenge was connecting perception to motion: a detected object needed to become a reachable position in the arm's coordinate frame. Calibration and kinematics provided that connection, while trajectory planning shaped how the arm moved to it.
 
-<a href="/robotics-portfolio/anakin-report.pdf?v=2" target="_blank" rel="noopener noreferrer" class="btn-report">Read the project report <span aria-hidden="true">↗</span></a>
+<a href="/robotics-portfolio/anakin-report.pdf?v=2" target="_blank" rel="noopener noreferrer" class="btn-report">Read the project report</a>
