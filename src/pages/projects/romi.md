@@ -6,11 +6,12 @@ discipline: "Mechanisms & embedded control"
 context: "WPI, Unified Robotics I"
 order: 2
 image: /robotics-portfolio/rbe2001.png
+thumbnail: /robotics-portfolio/rbe2001.webp
 tech: ["C++", "Mechanical Design", "Inverse Kinematics", "FEA"]
 ---
 
 <figure>
-  <img src="/robotics-portfolio/rbe2001-2.png" alt="Romi mobile robot and its custom five-bar linkage arm." />
+  <img src="/robotics-portfolio/rbe2001-2.png" width="520" height="397" alt="Romi mobile robot and its custom five-bar linkage arm." />
   <figcaption>A mobile base paired with a custom linkage and gripper for shelf-level pick-and-place tasks.</figcaption>
 </figure>
 

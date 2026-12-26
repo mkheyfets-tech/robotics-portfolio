@@ -38,9 +38,11 @@ p {line-height:1.62;color:var(--muted)}
   display:flex;align-items:center;gap:14px
 }
 .site-header,.site-footer,.contact {justify-content:space-between}
-.site-header {height:82px;border-bottom:1px solid var(--line)}
+.site-header {height:82px;gap:29px;border-bottom:1px solid var(--line)}
 .brand,.footer-name {font-size:21px;font-weight:650}
 
+.resume {margin-left:auto;font-size:15px}
+nav a,.resume,.footer-links a {display:inline-flex;align-items:center;min-height:36px}
 nav,.footer-links {gap:29px;font-size:15px}
 .theme-toggle {display:grid;place-items:center;width:32px;height:36px}
 .hero {display:grid;grid-template-columns:50% 46%;justify-content:space-between;align-items:center;padding:54px 0 48px}
@@ -57,9 +59,13 @@ nav,.footer-links {gap:29px;font-size:15px}
 .featured img {grid-column:1/-1;width:100%;aspect-ratio:1.04;object-fit:cover;object-position:50% 60%;border-radius:var(--radius)}
 .featured .caption {font-size:14px;color:var(--muted)}
 .featured strong {font-size:14px;font-weight:550;text-decoration:underline;text-underline-offset:3px}
-.featured:hover strong,.card:hover h3 {text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.featured:hover strong,.card:hover h3 a {color:var(--accent);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .section {border-top:1px solid var(--line);padding:46px 0 65px}
 .grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:50px 38px;margin-top:34px}
+.card {position:relative}
+.card h3 a::after {content:"";position:absolute;inset:0}
+.card h3 a:focus-visible {outline:none}
+.card h3 a:focus-visible::after {outline:2px solid var(--accent);outline-offset:4px}
 .card:first-child {grid-column:1/-1;display:grid;grid-template-columns:48% 1fr;align-items:center;gap:5%}
 #projects .card:first-child {padding-bottom:44px;border-bottom:1px solid var(--line)}
 .visual {width:100%;border-radius:var(--radius);background:var(--image-bg);aspect-ratio:1006/910}
@@ -193,9 +199,10 @@ nav,.footer-links {gap:29px;font-size:15px}
   border:var(--frame-border) solid var(--line);
   border-radius:var(--radius);
   overflow:hidden;
-  margin-bottom:35px;
+  margin-bottom:10px;
 }
 
+.video-link {font-size:.94rem}
 .video-wrapper iframe {
   width:100%;
   height:100%;
@@ -219,12 +226,12 @@ nav,.footer-links {gap:29px;font-size:15px}
 @media(max-width:1020px) {
   .featured {grid-template-columns:1fr;gap:5px}
   .featured img {aspect-ratio:.9;margin-bottom:6px}
-  nav {gap:18px}
+  nav,.site-header {gap:18px}
 }
 @media(max-width:800px) {
   .site-header {height:66px}
   .brand {font-size:21px}
-  .resume {display:none}
+  .resume {font-size:14px}
   nav {gap:clamp(10px,3vw,20px);font-size:14px}
   .hero {grid-template-columns:1fr;gap:30px;padding:35px 0}
   .hero h1 {font-size:clamp(39px,12vw,72px)}
@@ -244,14 +251,14 @@ nav,.footer-links {gap:29px;font-size:15px}
   .project-heading {padding-top:30px}
   .project-deck {font-size:17px}
 }
-@media(max-width:550px) {
-  .site-header {height:auto;flex-direction:column;align-items:start;gap:8px;padding:14px 0 6px}
+@media(max-width:690px) {
+  .site-header {height:auto;flex-wrap:wrap;gap:2px 12px;padding:10px 0 6px}
   nav {width:100%;justify-content:space-between}
 }
 @media(max-width:370px) {
   .shell {width:92%}
   nav {font-size:13px;gap:8px}
-  .theme-toggle {padding:0;width:22px}
+  .theme-toggle {padding:0;width:28px}
 }
 @media(prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}

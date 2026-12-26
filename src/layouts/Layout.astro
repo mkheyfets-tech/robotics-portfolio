@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { resumeUrl } from '../lib/resume';
 const { frontmatter, title } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const home = `${base}/`;
@@ -31,12 +32,12 @@ const description = frontmatter?.summary || 'Robotics engineering portfolio of M
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header shell">
       <a class="brand" href={home} aria-label="Mark Kheyfets, home">Mark Kheyfets</a>
+      <a class="resume" href={resumeUrl} target="_blank" rel="noopener noreferrer">Résumé</a>
       <nav aria-label="Main navigation">
         <a href={`${home}#projects`}>Projects</a>
         <a href={`${home}#research`}>Research</a>
         <a href={`${home}#about`}>About</a>
         <a href={`${home}#contact`}>Contact</a>
-        <a class="resume" href={`${base}/resume.pdf`} target="_blank" rel="noopener noreferrer">Résumé</a>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg class="theme-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg></button>
       </nav>
     </header>
@@ -55,22 +56,30 @@ const description = frontmatter?.summary || 'Robotics engineering portfolio of M
     ) : <main id="main"><slot /></main>}
     <footer class="site-footer shell">
       <div><a class="footer-name" href={home}>Mark Kheyfets</a><p>Robotics Engineering in Worcester, MA</p></div>
-      <div class="footer-links"><a href="mailto:mkheyfets@wpi.edu">Email</a><a href="https://github.com/mkheyfets-tech" target="_blank" rel="noopener noreferrer">GitHub</a><a href={`${base}/resume.pdf`} target="_blank" rel="noopener noreferrer">Résumé</a></div>
+      <div class="footer-links"><a href="mailto:mkheyfets@wpi.edu">Email</a><a href="https://github.com/mkheyfets-tech" target="_blank" rel="noopener noreferrer">GitHub</a><a href={resumeUrl} target="_blank" rel="noopener noreferrer">Résumé</a></div>
     </footer>
     <script>
+      const button = document.getElementById('theme-toggle');
+      const color = document.querySelector('meta[name="theme-color"]');
       function syncTheme() {
         const dark = document.documentElement.dataset.theme === 'dark';
-        const button = document.getElementById('theme-toggle');
         button?.setAttribute('aria-pressed', String(dark));
         button?.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+        color?.setAttribute('content', dark ? '#1d1d1a' : '#ffffff');
       }
+      syncTheme();
+      button?.addEventListener('click', () => {
+        const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        try { localStorage.setItem('theme', theme); } catch {}
         syncTheme();
-        document.getElementById('theme-toggle')?.addEventListener('click', () => {
-          const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-          document.documentElement.dataset.theme = theme;
-          try { localStorage.setItem('theme', theme); } catch {}
-          syncTheme();
-        });
+      });
+      // Back/forward navigation may restore a page with an older theme.
+      window.addEventListener('pageshow', (event) => {
+        if (!event.persisted) return;
+        try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'; } catch {}
+        syncTheme();
+      });
     </script>
   </body>
 </html>

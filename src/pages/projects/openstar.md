@@ -7,11 +7,12 @@ context: "WPI IQP, OpenStar Technologies, New Zealand"
 category: "research"
 order: 3
 image: /robotics-portfolio/openstar.png
+thumbnail: /robotics-portfolio/openstar.webp
 tech: ["Survey Design", "Data Analysis", "Interviews", "Science Communication"]
 ---
 
 <figure>
-  <img src="/robotics-portfolio/openstar-2.png" alt="OpenStar Technologies research project in New Zealand." />
+  <img src="/robotics-portfolio/openstar-2.webp" width="1149" height="659" alt="OpenStar Technologies research project in New Zealand." />
   <figcaption>Research conducted with OpenStar Technologies in Wellington, New Zealand.</figcaption>
 </figure>
 

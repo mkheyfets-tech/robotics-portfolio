@@ -1,5 +1,6 @@
 ---
 import MainLayout from '../layouts/Layout.astro';
+import { resumeUrl } from '../lib/resume';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // @ts-ignore
 const projects = (Object.values(import.meta.glob('./projects/*.md', { eager: true })) as any[])
@@ -7,6 +8,7 @@ const projects = (Object.values(import.meta.glob('./projects/*.md', { eager: tru
 const robotics = projects.filter(p => p.frontmatter.category !== 'research');
 const research = projects.filter(p => p.frontmatter.category === 'research');
 const latest = robotics[0];
+const projectUrl = (url: string) => url.endsWith('/') ? url : url + '/';
 ---
 <MainLayout>
   <section class="hero shell" aria-labelledby="intro-title">
@@ -16,11 +18,11 @@ const latest = robotics[0];
       <p class="hero-intro">I’m studying Robotics Engineering at Worcester Polytechnic Institute.</p>
       <div class="hero-actions">
         <a class="button" href="#projects">View projects</a>
-        <a class="button outline" href={`${base}/resume.pdf`} target="_blank" rel="noopener">View résumé</a>
+        <a class="button outline" href={resumeUrl} target="_blank" rel="noopener">View résumé</a>
       </div>
     </div>
-    <a class="featured" href={latest.url}>
-      <img src={`${base}/mark-mqp.jpg`} alt="Mark Kheyfets holding the completed WPI manipulator prototype" fetchpriority="high" />
+    <a class="featured" href={projectUrl(latest.url)}>
+      <img src={`${base}/mark-mqp.webp`} alt="Mark Kheyfets holding the completed WPI manipulator prototype" fetchpriority="high" />
       <span class="caption">Senior Engineering Capstone</span>
       <strong>{latest.frontmatter.title}</strong>
     </a>
@@ -33,20 +35,20 @@ const latest = robotics[0];
       <h2>{heading}</h2>
       <div class="grid">
         {entries.map(({url,frontmatter:p}) => (
-          <a class="card" href={url}>
-            <div class="visual"><img src={p.image} alt={p.imageAlt || p.title} loading="lazy" /></div>
+          <article class="card">
+            <div class="visual"><img src={p.thumbnail || p.image} alt={p.imageAlt || ""} loading="lazy" /></div>
             <div class="card-copy">
-              <h3>{p.title}</h3>
+              <h3><a href={projectUrl(url)}>{p.title}</a></h3>
               <p>{p.summary}</p>
               <div class="tags">{p.tech.join(', ')}</div>
             </div>
-          </a>
+          </article>
         ))}
       </div>
     </section>
   ))}
   <section id="about" class="section shell about">
-    <img src={`${base}/headshot.jpg`} width="240" height="240" alt="Mark Kheyfets" loading="lazy" />
+    <img src={`${base}/headshot.webp`} width="240" height="240" alt="Mark Kheyfets" loading="lazy" />
     <div>
       <h2>About me</h2>
       <p class="personal">Curious about how things work.<br />More curious about making them work.</p>

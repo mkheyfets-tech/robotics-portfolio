@@ -6,12 +6,14 @@ discipline: "Robot manipulation & vision"
 context: "WPI, Unified Robotics III"
 order: 0
 image: /robotics-portfolio/anakin.png
+thumbnail: /robotics-portfolio/anakin.webp
 tech: ["MATLAB", "Computer Vision", "Inverse Kinematics", "Trajectory Planning"]
 ---
 
 <div class="video-wrapper">
   <iframe src="https://www.youtube.com/embed/7ueeSr73Q0U" title="Anakin robot arm demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
+<p class="video-link"><a href="https://www.youtube.com/watch?v=7ueeSr73Q0U" target="_blank" rel="noopener noreferrer">Watch the Anakin demo on YouTube</a></p>
 
 ## From camera pixels to a robot grasp
 

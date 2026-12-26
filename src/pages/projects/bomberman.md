@@ -39,4 +39,4 @@ Both approaches run in five environments: no monsters, a random monster, a self-
 
 The repository includes the agents, scenario scripts, maps, and setup instructions.
 
-<a href="https://github.com/mkheyfets-tech/Bomberman_Escape_AI.git" target="_blank" rel="noopener noreferrer" class="btn-report">View source on GitHub</a>
+<a href="https://github.com/mkheyfets-tech/Bomberman_Escape_AI" target="_blank" rel="noopener noreferrer" class="btn-report">View source on GitHub</a>
